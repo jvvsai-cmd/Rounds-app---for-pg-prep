@@ -117,7 +117,8 @@ details > summary { cursor: pointer; }
 .sheet-panel { width: 100%; max-width: 560px; max-height: 80vh; padding: 16px; overflow-y: auto; border-radius: 16px 16px 0 0; background: var(--card); }
 #toast { position: fixed; bottom: 82px; left: 50%; z-index: 6; width: max-content; max-width: 90vw; padding: 10px 16px; border-radius: 10px; background: var(--ink); color: var(--bg); transform: translateX(-50%); }
 #toast[hidden] { display: none; }
-@media (max-width: 560px) { .tagline { display: none; } .top { justify-content: space-between; } }
+.tagline select { max-width: 100%; }
+@media (max-width: 560px) { .top { justify-content: space-between; } .tagline { text-align: right; } }
 
 .week { display: flex; gap: 6px; margin: 8px 0; }
 .dot { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); font-size: 12px; color: var(--muted); }
@@ -169,3 +170,13 @@ nav .badge { position: absolute; top: 4px; left: calc(50% + 6px); margin: 0; }
 .badge.inline { position: static; margin-left: 6px; }
 .tabs button .badge { background: var(--accent); }
 .card > small { display: block; }
+.ask-log { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; }
+.ask-log .bubble { max-width: 100%; }
+.ask-log .bubble.mine { max-width: 85%; }
+.bubble ul { margin: 4px 0; padding-left: 20px; }
+.bubble p + p, .bubble p + ul, .bubble ul + p { margin-top: 6px; }
+.bubble > small, .bubble > .chips { display: block; margin-top: 8px; }
+.ask-compose { display: flex; gap: 8px; align-items: flex-end; margin: 8px 0; }
+.ask-compose textarea { flex: 1; min-height: 0; resize: none; }
+.ask-services { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.ask-services a { flex: 1; }

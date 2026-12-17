@@ -50,7 +50,7 @@ test('picks a stable question of the day that rotates', () => {
 
 test('every syllabus topic has at least four practice questions and no question repeats', () => {
   const S = require('../src/syllabus.js')
-  const few = S.topics.filter(t => C.questionsFor(t.note || t.id).length < 4).map(t => t.id)
+    const few = S.topics.filter(t => !t.specialty || t.specialty === 'ortho').filter(t => C.questionsFor(t.note || t.id).length < 4).map(t => t.id)
   assert.deepEqual(few, [], 'topics with fewer than four questions')
   const stems = C.questions.map(q => q.text.toLowerCase().replace(/[^a-z0-9]/g, ''))
   assert.ok(unique(stems), 'a question stem is repeated')

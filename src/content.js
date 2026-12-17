@@ -145,7 +145,8 @@
 
   const more = typeof module !== 'undefined' ? require('./notes.js') : window.Notes
   const practical = typeof module !== 'undefined' ? require('./practical.js') : window.Practical
-  const topics = [...baseTopics, ...more.topics, ...practical.topics]
+  const speciality = typeof module !== 'undefined' ? require('./spec-content.js') : window.SpecContent
+  const topics = [...baseTopics, ...more.topics, ...practical.topics, ...speciality.topics]
 
   // answer is the index of the correct option
   const q = (id, topic, text, options, answer, why) => ({ id, topic, text, options, answer, why })
@@ -208,7 +209,7 @@
 
   const extra = typeof module !== 'undefined' ? require('./mcq.js') : window.Mcq
   const extra2 = typeof module !== 'undefined' ? require('./mcq2.js') : window.Mcq2
-  const questions = [...baseQuestions, ...more.questions, ...extra.questions, ...extra2.questions, ...practical.questions]
+  const questions = [...baseQuestions, ...more.questions, ...extra.questions, ...extra2.questions, ...practical.questions, ...speciality.questions]
 
   // Areas used for case discussions and filters.
   const areas = [...new Set(topics.map(t => t.area))]

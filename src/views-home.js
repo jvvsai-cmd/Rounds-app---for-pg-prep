@@ -26,7 +26,7 @@
   // First topic of the chosen residency year that still has an unwatched video.
   function nextUp(app) {
     const year = app.state.year || 1
-    for (const topic of window.Syllabus.topics.filter(t => t.year === year)) {
+    for (const topic of window.Specialties.topicsOf(app.specialty).filter(t => t.year === year)) {
       const video = window.Videos.videos.find(v => v.topic === topic.id && !app.state.watched[v.id])
       if (video) return { topic, video }
     }
@@ -39,9 +39,18 @@
     return `${part}, ${name.replace(/^Dr\.?\s+/, 'Dr. ')}`
   }
 
+  const questionsHere = app => C.questions.filter(q => window.Specialties.specialtyOf(q.topic) === app.specialty)
+
   function goalCard(app) {
     const { streak, day, todayCount, history } = app.state.quiz
-    const due = window.Logic.dueIds(app.state.quiz, today()).length
+    const ids = new Set(questionsHere(app).map(q => q.id))
+    if (!ids.size) {
+      const name = window.Specialties.get(app.specialty).name
+      return h('section', { class: 'card' }, h('h3', null, name),
+        h('p', { class: 'muted' }, `The syllabus is indexed: ${window.Specialties.topicsOf(app.specialty).length} topics. Questions and videos are not added yet.`),
+        h('button', { class: 'wide primary', onclick: () => app.openSubject(null) }, 'Browse the syllabus'))
+    }
+    const due = window.Logic.dueIds(app.state.quiz, today()).filter(id => ids.has(id)).length
     const done = day === today() ? todayCount : 0
     const pct = Math.min(100, Math.round((done / DAILY_GOAL) * 100))
     return h('section', { class: 'card' },
@@ -65,12 +74,15 @@
   function topResources(app) {
     const all = [...Lib.resources, ...app.resources]
     const voted = all.filter(r => (app.votes[r.id] || 0) > 0).sort((a, b) => app.votes[b.id] - app.votes[a.id])
-    return (voted.length ? voted : all.filter(r => r.url && r.area === 'Orthopaedics')).slice(0, SHOWN)
+    const area = window.Specialties.get(app.specialty).name
+    const mine = voted.filter(r => r.area === area)
+    return (mine.length ? mine : all.filter(r => r.url && r.area === area)).slice(0, SHOWN)
   }
 
   function home(app) {
-    const recent = window.Syllabus.topics.find(t => t.id === app.state.recentTopic)
-    const watching = window.Videos.videos.find(v => v.id === app.state.recentVideo)
+    const recent = window.Specialties.topicsOf(app.specialty).find(t => t.id === app.state.recentTopic)
+    const watching = window.Videos.videos.find(v => v.id === app.state.recentVideo && window.Specialties.specialtyOf(v.topic) === app.specialty)
+    const pool = questionsHere(app)
     const events = upcomingEvents(app)
     const examDate = app.state.examDate
     const exam = examDate ? daysUntil(examDate) : null
@@ -81,7 +93,7 @@
       exam && h('p', { class: 'exam' }, exam >= 0 ? `${exam} days to your exam` : 'Exam date has passed. Update it in Profile.'),
       goalCard(app),
       next && [h('h3', null, `Up next · Year ${app.state.year || 1}`), rowButton(next.topic.title, `${next.video.title} · ${next.video.mins} min`, () => app.openVideo(next.video.id))],
-      h('h3', null, 'Question of the day'), window.Views.questionCard(app, C.questionOfTheDay(today())),
+      pool.length > 0 && [h('h3', null, 'Question of the day'), window.Views.questionCard(app, pool[Math.floor(Date.parse(today()) / DAY_MS) % pool.length])],
       recent && [h('h3', null, 'Continue'), rowButton(recent.title, `${window.Syllabus.subjects.find(s => s.id === recent.subject).title}`, () => app.openTopic(recent.id))],
       watching && [h('h3', null, 'Continue watching'), rowButton(watching.title, `${watching.by} · ${watching.mins} min`, () => app.openVideo(watching.id))],
       savedCount > 0 && rowButton(`Saved for later (${savedCount})`, 'Your bookmarked resources', () => app.openLibrary({ kind: 'saved' })),

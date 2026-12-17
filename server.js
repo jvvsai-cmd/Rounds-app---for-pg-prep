@@ -9,6 +9,7 @@ const C = require('./src/community.js')
 const Library = require('./src/library.js')
 const Moderation = require('./src/moderation.js')
 const Pyq = require('./src/pyq.js')
+const Guide = require('./src/guide-ai.js')
 const { verifyIdToken, googleCerts } = require('./src/google.js')
 
 const PORT = 4173
@@ -20,8 +21,8 @@ const MAX_HISTORY = 200
 const ROOM_POSTS_PER_MINUTE = 10
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' }
 const PUBLIC_FILES = new Set([
-  '/index.html', '/styles.css', '/src/logic.js', '/src/notes.js', '/src/mcq.js', '/src/mcq2.js', '/src/practical.js', '/src/content.js', '/src/library.js', '/src/syllabus.js', '/src/videos.js', '/src/ui.js', '/src/player.js', '/src/guide.js', '/src/examq.js', '/src/views-bank.js', '/src/views-guide.js', '/src/auth.js',
-  '/src/views-home.js', '/src/views-learn.js', '/src/views-library.js', '/src/views-discuss.js', '/src/views-chat.js', '/src/app.js'
+  '/index.html', '/styles.css', '/src/logic.js', '/src/notes.js', '/src/mcq.js', '/src/mcq2.js', '/src/practical.js', '/src/content.js', '/src/library.js', '/src/syllabus.js', '/src/videos-spec.js', '/src/videos.js', '/src/ui.js', '/src/player.js', '/src/guide.js', '/src/examq.js', '/src/past-papers.js', '/src/views-bank.js', '/src/views-guide.js', '/src/auth.js',
+  '/src/views-home.js', '/src/views-learn.js', '/src/views-library.js', '/src/views-discuss.js', '/src/views-chat.js', '/src/views-ask.js', '/src/specialties.js', '/src/syllabus-surgery.js', '/src/syllabus-ent.js', '/src/syllabus-ophthalmology.js', '/src/syllabus-medicine.js', '/src/med-notes-1.js', '/src/med-notes-2.js', '/src/med-notes-3.js', '/src/med-notes-4.js', '/src/psy-notes-1.js', '/src/psy-notes-2.js', '/src/psy-notes-3.js', '/src/spec-content.js', '/src/syllabus-psychiatry.js', '/src/cold-notes-1.js', '/src/cold-notes-2.js', '/src/cold-notes-3.js', '/src/app.js'
 ])
 const DEFAULT_CHANNELS = [
   ['general', 'Everyone: plans, rotas and questions'], ['exam-prep', 'Exam preparation and viva practice'],
@@ -124,7 +125,7 @@ function sendFile(res, urlPath) {
 const DISCORD_INVITE = /^https:\/\/(discord\.gg|discord\.com\/invite)\/[A-Za-z0-9-]{2,40}$/
 const cleanInvite = value => (DISCORD_INVITE.test(String(value || '').trim()) ? String(value).trim() : '')
 
-function createApp({ clientId, getCerts, dbFile, secureCookies = false, now = Date.now, discordInvite = '' }) {
+function createApp({ clientId, getCerts, dbFile, secureCookies = false, now = Date.now, discordInvite = '', guide = null }) {
   const store = openStore(dbFile)
   const sessions = new Map()
   const roomLimit = Moderation.makeLimiter(ROOM_POSTS_PER_MINUTE, 60000)
@@ -303,8 +304,17 @@ function createApp({ clientId, getCerts, dbFile, secureCookies = false, now = Da
     return { ok: true }
   }
 
+  async function askGuide(ctx) {
+    if (!guide) throw new HttpError(503, 'The AI guide is not switched on for this server.')
+    try {
+      return await guide.ask(ctx.uid, ctx.body)
+    } catch (error) {
+      throw error instanceof Guide.GuideError ? new HttpError(error.status, error.message) : error
+    }
+  }
+
   const routes = [
-    ['GET', /^\/api\/config$/, () => ({ clientId, discordInvite: cleanInvite(discordInvite) }), false],
+    ['GET', /^\/api\/config$/, () => ({ clientId, discordInvite: cleanInvite(discordInvite), guide: Boolean(guide) }), false],
     ['POST', /^\/api\/login$/, login, false],
     ['POST', /^\/api\/logout$/, logout, false],
     ['GET', /^\/api\/me$/, ctx => ({ user: A.publicUser(store.get().users[ctx.uid]) })],
@@ -324,6 +334,7 @@ function createApp({ clientId, getCerts, dbFile, secureCookies = false, now = Da
     ['GET', /^\/api\/pyq$/, listPyq],
     ['POST', /^\/api\/pyq$/, addPyq],
     ['POST', /^\/api\/pyq\/([^/]+)\/flag$/, flagPyq],
+    ['POST', /^\/api\/ask$/, askGuide],
     ['POST', /^\/api\/reports$/, addReport]
   ]
 
@@ -371,10 +382,12 @@ function readConfig() {
 if (require.main === module) {
   const clientId = process.env.GOOGLE_CLIENT_ID || readConfig().googleClientId || ''
   const discordInvite = process.env.DISCORD_INVITE || readConfig().discordInvite || ''
-  const app = createApp({ clientId, getCerts: googleCerts(), dbFile: path.join(__dirname, 'data', 'db.json'), discordInvite })
+  const guide = Guide.fromEnv(process.env, message => process.stdout.write(message + '\n'))
+  const app = createApp({ clientId, getCerts: googleCerts(), dbFile: path.join(__dirname, 'data', 'db.json'), discordInvite, guide })
   http.createServer(app).listen(PORT, '127.0.0.1', () => {
     process.stdout.write(`Rounds running at http://localhost:${PORT}\n`)
     if (!clientId) process.stdout.write('No Google client ID found: add it to config.json to enable sign-in.\n')
+    process.stdout.write(guide ? `AI guide is on (${guide.model}).\n` : 'AI guide is off. Set OPENAI_API_KEY or ANTHROPIC_API_KEY to switch it on.\n')
   })
 }
 

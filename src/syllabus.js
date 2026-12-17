@@ -34,8 +34,13 @@
     },
     {
       "id": "arthroplasty",
-      "title": "Arthroplasty and joint disease",
-      "about": "Replacement concepts and the arthritis conditions that lead to it."
+      "title": "Joint replacement (arthroplasty)",
+      "about": "Hip, knee and other replacements: indications, implants and technique."
+    },
+    {
+      "id": "adult-joints",
+      "title": "Adult joint disease and replacement problems",
+      "about": "Arthritis, avascular necrosis, synovial disease, joint preservation, and infected or failed joint replacement."
     },
     {
       "id": "shoulder-elbow-sports",
@@ -186,7 +191,8 @@
         "Reading a trauma film",
         "Radiographic signs",
         "When to order MRI or CT",
-        "Bone scan and DEXA"
+        "Bone scan and DEXA",
+        "Radioisotope scanning"
       ],
       "q": "orthopaedic radiology x-ray reading"
     },
@@ -200,7 +206,8 @@
         "Osteoporosis work-up and treatment",
         "Paget disease",
         "Renal osteodystrophy",
-        "Hyperparathyroidism"
+        "Hyperparathyroidism",
+        "Scurvy"
       ],
       "q": "metabolic bone disease rickets osteoporosis orthopaedics"
     },
@@ -590,7 +597,8 @@
         "Principles of distraction osteogenesis",
         "Frame configuration",
         "Deformity analysis",
-        "Complications"
+        "Complications",
+        "Bone transport and chondrodiastasis"
       ],
       "q": "Ilizarov limb lengthening deformity correction"
     },
@@ -631,7 +639,8 @@
         "Plate types (LC-DCP, LCP)",
         "Screw types",
         "External fixator frames",
-        "Implant removal"
+        "Implant removal",
+        "Causes of implant failure"
       ],
       "q": "orthopaedic implants nails plates external fixator"
     },
@@ -835,7 +844,7 @@
       "id": "perilunate",
       "subject": "upper-limb-trauma",
       "year": 3,
-      "title": "Perilunate injuries and carpal instability",
+      "title": "Perilunate injuries, carpal instability and SLAC wrist",
       "cover": [
         "Mayfield stages",
         "Scapholunate ligament injury",
@@ -1276,6 +1285,19 @@
       "q": "paediatric limb deformity blount cubitus varus"
     },
     {
+      "id": "contractures",
+      "subject": "paediatric",
+      "year": 2,
+      "title": "Contractures: quadriceps, iliotibial band and gluteal",
+      "cover": [
+        "Causes",
+        "Deformities of hip and knee",
+        "Quadricepsplasty",
+        "Soft tissue release"
+      ],
+      "q": "quadriceps contracture iliotibial band contracture"
+    },
+    {
       "id": "skeletal-dysplasia",
       "subject": "paediatric",
       "year": 3,
@@ -1441,7 +1463,8 @@
         "Failure of formation and differentiation",
         "Polydactyly types",
         "Syndactyly release",
-        "Radial dysplasia"
+        "Radial dysplasia",
+        "Madelung deformity"
       ],
       "q": "congenital hand anomalies syndactyly polydactyly"
     },
@@ -1476,9 +1499,9 @@
     },
     {
       "id": "periprosthetic",
-      "subject": "arthroplasty",
+      "subject": "adult-joints",
       "year": 3,
-      "title": "Periprosthetic infection and implant failure",
+      "title": "Infected and failed joint replacement",
       "cover": [
         "Diagnosis of PJI",
         "One vs two stage",
@@ -1489,7 +1512,7 @@
     },
     {
       "id": "arthritis",
-      "subject": "arthroplasty",
+      "subject": "adult-joints",
       "year": 3,
       "title": "Osteoarthritis and inflammatory arthritis",
       "cover": [
@@ -1502,7 +1525,7 @@
     },
     {
       "id": "avascular-necrosis",
-      "subject": "arthroplasty",
+      "subject": "adult-joints",
       "year": 3,
       "title": "Avascular necrosis",
       "cover": [
@@ -1515,7 +1538,7 @@
     },
     {
       "id": "rheumatoid",
-      "subject": "arthroplasty",
+      "subject": "adult-joints",
       "year": 3,
       "title": "Rheumatoid arthritis",
       "cover": [
@@ -1529,7 +1552,7 @@
     },
     {
       "id": "spondyloarthropathy",
-      "subject": "arthroplasty",
+      "subject": "adult-joints",
       "year": 3,
       "title": "Ankylosing spondylitis and seronegative arthropathies",
       "cover": [
@@ -1543,7 +1566,7 @@
     },
     {
       "id": "crystal-neuropathic",
-      "subject": "arthroplasty",
+      "subject": "adult-joints",
       "year": 3,
       "title": "Gout, pseudogout and neuropathic joints",
       "cover": [
@@ -1555,8 +1578,33 @@
       "q": "gout pseudogout crystal arthropathy Charcot joint"
     },
     {
+      "id": "synovial-disorders",
+      "subject": "adult-joints",
+      "year": 2,
+      "title": "Synovial disorders: PVNS, chondromatosis, loose bodies and Baker cyst",
+      "cover": [
+        "Pigmented villonodular synovitis",
+        "Synovial chondromatosis",
+        "Loose bodies",
+        "Popliteal (Baker) cyst"
+      ],
+      "q": "pigmented villonodular synovitis synovial chondromatosis"
+    },
+    {
+      "id": "rare-bone-disorders",
+      "subject": "adult-joints",
+      "year": 3,
+      "title": "Rare disorders: Gorham disease, melorheostosis and ochronosis",
+      "cover": [
+        "Gorham vanishing bone disease",
+        "Melorheostosis (candle bone disease)",
+        "Ochronosis"
+      ],
+      "q": "Gorham disease melorheostosis ochronosis"
+    },
+    {
       "id": "osteotomy-arthrodesis",
-      "subject": "arthroplasty",
+      "subject": "adult-joints",
       "year": 3,
       "title": "Osteotomies and arthrodesis around joints",
       "cover": [
@@ -1569,7 +1617,7 @@
     },
     {
       "id": "hip-preservation",
-      "subject": "arthroplasty",
+      "subject": "adult-joints",
       "year": 3,
       "title": "Femoroacetabular impingement and hip pathology",
       "cover": [
@@ -1577,15 +1625,16 @@
         "Hip arthroscopy",
         "Snapping hip types",
         "Protrusio acetabuli",
-        "Transient osteoporosis"
+        "Transient osteoporosis",
+        "Pelvic osteotomies"
       ],
       "q": "femoroacetabular impingement snapping hip protrusio"
     },
     {
       "id": "revision-arthroplasty",
-      "subject": "arthroplasty",
+      "subject": "adult-joints",
       "year": 3,
-      "title": "Revision arthroplasty and bone loss",
+      "title": "Loosening, bone loss and revision after joint replacement",
       "cover": [
         "Paprosky and AORI classifications",
         "Cups and cages",
@@ -1649,14 +1698,27 @@
       "id": "rotator-cuff",
       "subject": "shoulder-elbow-sports",
       "year": 3,
-      "title": "Rotator cuff, impingement and frozen shoulder",
+      "title": "Rotator cuff and impingement",
       "cover": [
         "Cuff tears",
         "Subacromial impingement",
-        "Frozen shoulder stages",
+        "Cuff repair options",
         "Tendinopathy"
       ],
       "q": "rotator cuff impingement frozen shoulder"
+    },
+    {
+      "id": "frozen-shoulder",
+      "subject": "shoulder-elbow-sports",
+      "year": 1,
+      "title": "Frozen shoulder (periarthritis)",
+      "cover": [
+        "Stages",
+        "Associations",
+        "Non-operative treatment",
+        "Manipulation and capsular release"
+      ],
+      "q": "frozen shoulder adhesive capsulitis"
     },
     {
       "id": "biceps-labrum",
@@ -2090,7 +2152,9 @@
         "Carpal tunnel",
         "Cubital tunnel",
         "Radial tunnel",
-        "Electrodiagnosis"
+        "Electrodiagnosis",
+        "Meralgia paraesthetica",
+        "Wasting of small muscles of the hand"
       ],
       "q": "carpal tunnel nerve entrapment"
     },
@@ -2298,7 +2362,8 @@
         "Acute haematogenous",
         "Chronic osteomyelitis",
         "Cierny-Mader",
-        "Sequestrum and involucrum"
+        "Sequestrum and involucrum",
+        "Brodie abscess and CRMO"
       ],
       "q": "osteomyelitis orthopaedics"
     },
@@ -2313,6 +2378,19 @@
         "Treatment"
       ],
       "q": "tuberculosis bone joint orthopaedics"
+    },
+    {
+      "id": "tb-hip-knee",
+      "subject": "infection",
+      "year": 2,
+      "title": "Tuberculosis of the hip and knee",
+      "cover": [
+        "Stages of TB hip",
+        "Triple displacement of the knee",
+        "Traction and drug therapy",
+        "Arthrodesis and replacement"
+      ],
+      "q": "tuberculosis hip knee stages"
     },
     {
       "id": "necrotising-infections",
@@ -2403,7 +2481,8 @@
         "Enneking staging",
         "Benign vs malignant features",
         "Biopsy principles",
-        "Limb salvage"
+        "Limb salvage",
+        "Chemotherapy and immunotherapy"
       ],
       "q": "bone tumors orthopaedic oncology",
       "note": "bone-tumours"
@@ -2412,7 +2491,7 @@
       "id": "tumour-like-lesions",
       "subject": "tumour",
       "year": 3,
-      "title": "Tumour-like lesions and metastatic bone disease",
+      "title": "Bone cysts, fibrous dysplasia and metastatic bone disease",
       "cover": [
         "Fibrous dysplasia",
         "Simple and aneurysmal bone cyst",
@@ -2464,7 +2543,7 @@
       "id": "giant-cell-tumour",
       "subject": "tumour",
       "year": 3,
-      "title": "Giant cell tumour and benign bone tumours",
+      "title": "Giant cell tumour and its variants",
       "cover": [
         "Campanacci grading",
         "Curettage and adjuvants",
@@ -2472,6 +2551,19 @@
         "Other benign tumours"
       ],
       "q": "giant cell tumour of bone"
+    },
+    {
+      "id": "benign-bone-tumours",
+      "subject": "tumour",
+      "year": 2,
+      "title": "Osteoid osteoma, osteoblastoma and other benign bone tumours",
+      "cover": [
+        "Osteoid osteoma",
+        "Osteoblastoma",
+        "Chondroblastoma and chondromyxoid fibroma",
+        "Radiofrequency ablation"
+      ],
+      "q": "osteoid osteoma osteoblastoma"
     },
     {
       "id": "cartilage-tumours",
@@ -2548,7 +2640,8 @@
         "Syme, below-knee, above-knee and Gritti-Stokes",
         "Stump problems",
         "Phantom pain",
-        "Pre-prosthetic care"
+        "Pre-prosthetic care",
+        "Krukenberg procedure"
       ],
       "q": "lower limb amputation levels stump"
     },
@@ -2556,12 +2649,13 @@
       "id": "rehab-principles",
       "subject": "rehab",
       "year": 2,
-      "title": "Rehabilitation principles, gait aids and physiotherapy",
+      "title": "Rehabilitation, physiotherapy modalities and gait aids",
       "cover": [
         "Gait aids and fitting",
         "Strengthening and range of motion",
         "Weight-bearing progression",
-        "Occupational therapy"
+        "Occupational therapy",
+        "Short wave diathermy and hydrotherapy"
       ],
       "q": "orthopaedic rehabilitation principles walking aids"
     },

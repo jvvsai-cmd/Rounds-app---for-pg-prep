@@ -14,7 +14,7 @@
     const kindOk = f.kind === 'all' || (f.kind === 'saved' ? app.mine.saved.includes(r.id) : r.kind === f.kind)
     const upcoming = r.kind !== 'event' || r.date >= today()
     return kindOk && upcoming && (f.level === 'all' || r.audience.includes(f.level)) &&
-      (f.area === 'all' || r.area === f.area) && words.includes(f.q.trim().toLowerCase())
+      (f.area === 'all' || r.area === f.area || r.area === 'All specialities') && words.includes(f.q.trim().toLowerCase())
   }
 
   function visible(app) {
@@ -99,7 +99,7 @@
         field('res-url', 'Web address (https://...)', { type: 'url', required: true, maxlength: 300, placeholder: 'https://' }),
         h('label', { for: 'res-kind' }, 'Type'), kind,
         h('div', { id: 'res-date-wrap', hidden: true }, field('res-date', 'Event date', { type: 'date' })),
-        field('res-area', 'Speciality', { value: 'Orthopaedics', maxlength: 40 }),
+        field('res-area', 'Speciality', { value: window.Specialties.get(app.specialty).name, maxlength: 40 }),
         h('fieldset', null, h('legend', null, 'Useful for (leave empty for everyone)'), levels),
         field('res-note', 'One line on why it is useful', { maxlength: 200 }),
         h('p', { class: 'muted small' }, 'Share links to free or legitimately available material. Do not share pirated books or paid courses.'),
@@ -114,7 +114,7 @@
         : kind === 'telegram' ? 'No Telegram channels yet. Share the ones you find useful.' : 'Nothing matches. Try another filter.'
     return [
       h('h2', null, 'Library'), filters(app), chips(app),
-      kind === 'pathways' ? pathwayCards() : [addForm(app), rows.length ? rows.map(r => resourceRow(app, r)) : h('p', { class: 'muted' }, empty)]
+      kind === 'pathways' ? (app.specialty === 'ortho' ? pathwayCards() : h('p', { class: 'muted' }, 'Career pathways for this speciality are not written yet.')) : [addForm(app), rows.length ? rows.map(r => resourceRow(app, r)) : h('p', { class: 'muted' }, empty)]
     ]
   }
 

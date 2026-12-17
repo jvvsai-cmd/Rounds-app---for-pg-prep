@@ -17,6 +17,15 @@
   const watchedIn = (app, videos) => videos.filter(v => app.state.watched[v.id]).length
   const inSubject = id => S.topics.filter(t => t.subject === id)
   const inYear = (app, topic) => app.learnYear === 'all' || topic.year === app.learnYear
+  const Sp = window.Specialties
+  const paperOf = app => Sp.papersOf(app.specialty).find(p => p.id === app.learnPaper)
+  // A paper lists whole subjects, and may add single topics from elsewhere.
+  const inPaper = (app, topic) => {
+    const p = paperOf(app)
+    return !p || p.subjects.includes(topic.subject) || (p.topics || []).includes(topic.id)
+  }
+  const questionsHere = app => C.questions.filter(q => Sp.specialtyOf(q.topic) === app.specialty)
+  const videosHere = app => V.videos.filter(v => Sp.specialtyOf(v.topic) === app.specialty)
 
   function questionCard(app, q) {
     const entry = (app.state.quiz.srs || {})[q.id]
@@ -40,7 +49,7 @@
   const topicRow = (app, t) => {
     const videos = videosOf(t)
     const surgical = videos.filter(v => v.kind === 's').length
-    const bits = [YEAR_LABEL[t.year], videos.length - surgical > 0 ? `${videos.length - surgical} video${videos.length - surgical === 1 ? '' : 's'}` : videos.length ? null : 'reading only', surgical > 0 && `${surgical} surgical video${surgical === 1 ? '' : 's'}`, hasNote(t) && 'notes and MCQs'].filter(Boolean)
+    const bits = [YEAR_LABEL[t.year], videos.length - surgical > 0 ? `${videos.length - surgical} video${videos.length - surgical === 1 ? '' : 's'}` : videos.length ? null : hasNote(t) ? 'reading only' : 'index only', surgical > 0 && `${surgical} surgical video${surgical === 1 ? '' : 's'}`, hasNote(t) && 'notes and MCQs'].filter(Boolean)
     return h('button', { class: 'row-btn', onclick: () => app.openTopic(t.id) },
       h('strong', null, t.title), h('small', null, `${bits.join(' · ')}${videos.length ? ` · ${watchedIn(app, videos)} watched` : ''}`))
   }
@@ -50,6 +59,11 @@
       [['all', 'All years'], [1, 'Year 1'], [2, 'Year 2'], [3, 'Year 3']].map(([id, label]) => h('option', { value: id, selected: app.learnYear === id }, label)))
   }
 
+  function paperSelect(app) {
+    return h('select', { 'aria-label': 'Theory paper', onchange: e => app.setLearnPaper(e.target.value) },
+      [['all', 'All papers'], ...Sp.papersOf(app.specialty).map(p => [p.id, p.title])].map(([id, label]) => h('option', { value: id, selected: app.learnPaper === id }, label)))
+  }
+
   const searchText = t => {
     const note = noteOf(t)
     return `${t.title} ${t.cover.join(' ')} ${t.q} ${note ? `${note.title} ${note.points.join(' ')} ${note.viva.join(' ')}` : ''}`.toLowerCase()
@@ -57,7 +71,7 @@
 
   function searchResults(app) {
     const words = app.learnQuery.toLowerCase().split(/\s+/).filter(Boolean)
-    const hits = S.topics.filter(t => inYear(app, t) && words.every(w => searchText(t).includes(w)))
+    const hits = Sp.topicsOf(app.specialty).filter(t => inYear(app, t) && inPaper(app, t) && words.every(w => searchText(t).includes(w)))
     return hits.length ? hits.slice(0, 40).map(t => topicRow(app, t)) : h('p', { class: 'card' }, 'No topic matches. Try fewer words or another spelling.')
   }
 
@@ -70,32 +84,40 @@
   const GROUPS = [
     ['Foundations', ['basic-science', 'surgical-approaches', 'research-ethics']],
     ['Trauma', ['trauma-principles', 'upper-limb-trauma', 'lower-limb-trauma']],
-    ['Conditions and specialities', ['paediatric', 'arthroplasty', 'shoulder-elbow-sports', 'spine', 'hand-nerve', 'foot-ankle', 'infection', 'tumour', 'rehab']],
+    ['Conditions and specialities', ['paediatric', 'adult-joints', 'arthroplasty', 'shoulder-elbow-sports', 'spine', 'hand-nerve', 'foot-ankle', 'infection', 'tumour', 'rehab']],
     ['Exams and residency', ['clinical-exam', 'practical', 'residency']]
   ]
-  const groupedSubjects = () => {
+  // Orthopaedics is grouped by area. The other specialities are grouped by theory paper.
+  const groupedSubjects = app => {
+    const mine = Sp.subjectsOf(app.specialty).filter(s => inSubject(s.id).some(t => inPaper(app, t)))
+    if (app.specialty !== 'ortho') return Sp.papersOf(app.specialty).map(p => [p.title, mine.filter(s => p.subjects.includes(s.id))]).filter(([, list]) => list.length)
     const listed = new Set(GROUPS.flatMap(([, ids]) => ids))
-    const rest = S.subjects.filter(s => !listed.has(s.id)).map(s => s.id)
-    return GROUPS.map(([title, ids], i) => [title, (i === GROUPS.length - 1 ? [...ids, ...rest] : ids).map(id => S.subjects.find(s => s.id === id)).filter(Boolean)])
+    const rest = mine.filter(s => !listed.has(s.id)).map(s => s.id)
+    return GROUPS.map(([title, ids], i) => [title, (i === GROUPS.length - 1 ? [...ids, ...rest] : ids).map(id => mine.find(s => s.id === id)).filter(Boolean)]).filter(([, list]) => list.length)
   }
 
   function overview(app) {
     if (app.learnPane === 'papers') return [panes(app), h('h2', null, 'Previous-year questions'), window.Views.papersPane(app)]
     if (app.learnPane === 'guide') return [panes(app), h('h2', null, 'Guide'), window.Views.guidePane(app)]
-    const answered = Object.keys(app.state.quiz.answered).length
     const searching = app.learnQuery.trim() !== ''
+    const videos = videosHere(app)
+    const questions = questionsHere(app)
+    const groups = groupedSubjects(app)
     return [
       panes(app),
-      h('div', { class: 'row' },
-        h('small', { class: 'muted' }, `${watchedIn(app, V.videos)} of ${V.videos.length} videos watched · ${answered} of ${C.questions.length} questions answered`),
-        h('button', { class: 'primary', onclick: () => app.openTopic(PRACTICE) }, `Practise ${PRACTICE_SIZE} questions`)),
+      videos.length || questions.length
+        ? h('div', { class: 'row' },
+          h('small', { class: 'muted' }, [videos.length > 0 && `${watchedIn(app, videos)} of ${videos.length} videos watched`, `${questions.filter(q => q.id in app.state.quiz.answered).length} of ${questions.length} questions answered`].filter(Boolean).join(' · ')),
+          questions.length > 0 && h('button', { class: 'primary', onclick: () => app.openTopic(PRACTICE) }, `Practise ${PRACTICE_SIZE} questions`))
+        : h('p', { class: 'card' }, `Syllabus index: ${Sp.topicsOf(app.specialty).length} topics. Videos, notes and questions are not added yet.`),
       h('div', { class: 'filters' },
-        h('input', { id: 'learn-search', type: 'search', placeholder: 'Search topics, e.g. Ponseti', 'aria-label': 'Search topics', value: app.learnQuery, oninput: e => app.setLearnQuery(e.target.value) }),
-        yearSelect(app)),
-      searching ? searchResults(app) : groupedSubjects().map(([title, subjects]) => [
+        h('input', { id: 'learn-search', type: 'search', placeholder: Sp.get(app.specialty).searchPlaceholder, 'aria-label': 'Search topics', value: app.learnQuery, oninput: e => app.setLearnQuery(e.target.value) }),
+        yearSelect(app), paperSelect(app)),
+      !searching && !groups.length && h('p', { class: 'card' }, 'Recent advances cuts across all the subjects. Nothing separate is indexed for this paper yet.'),
+      searching ? searchResults(app) : groups.map(([title, subjects]) => [
         h('h3', null, title),
         subjects.map(s => {
-          const topics = inSubject(s.id).filter(t => inYear(app, t))
+          const topics = inSubject(s.id).filter(t => inYear(app, t) && inPaper(app, t))
           if (!topics.length) return null
           const videos = topics.flatMap(videosOf)
           const seen = watchedIn(app, videos)
@@ -103,7 +125,7 @@
             h('strong', null, s.title),
             h('small', null, `${topics.length} topics${videos.length ? ` · ${videos.length} videos` : ''}${seen ? ` · ${seen} watched` : ''}`))
         })]),
-      h('p', { class: 'muted small' }, 'The index and suggested years are our own plan. Check them against the NMC or NBEMS syllabus and your department.')
+      h('p', { class: 'muted small' }, 'The index, suggested years and paper placing are our own plan. Check them against the NMC or NBEMS syllabus and your department.')
     ]
   }
 
@@ -111,8 +133,8 @@
     return [
       h('button', { class: 'back', onclick: () => app.openSubject(null) }, 'Learn'),
       h('h2', null, subject.title), h('p', { class: 'muted' }, subject.about),
-      h('div', { class: 'filters' }, yearSelect(app)),
-      inSubject(subject.id).filter(t => inYear(app, t)).map(t => topicRow(app, t))
+      h('div', { class: 'filters' }, yearSelect(app), paperSelect(app)),
+      inSubject(subject.id).filter(t => inYear(app, t) && inPaper(app, t)).map(t => topicRow(app, t))
     ]
   }
 
@@ -136,6 +158,15 @@
     return [h('h3', null, `${label} (${watchedIn(app, videos)} of ${videos.length} watched)`), caution && h('p', { class: 'muted small' }, caution), videos.map(v => videoRow(app, v))]
   }
 
+  // The orthopaedic sites are swapped for the speciality's own.
+  function readLinks(topic) {
+    const links = C.searchLinks({ searchTerm: topic.q })
+    const sites = Sp.get(topic.specialty).readSites
+    if (!sites) return links
+    const search = domain => `https://www.google.com/search?q=${encodeURIComponent(`site:${domain} ${topic.title}`)}`
+    return [...links.filter(l => !/Orthobullets|Wheeless|AAOS/.test(l.label)), ...sites.map(([label, domain]) => ({ label, url: search(domain) }))]
+  }
+
   function topicPage(app, topic) {
     const subject = S.subjects.find(s => s.id === topic.subject)
     const note = noteOf(topic)
@@ -150,12 +181,14 @@
       h('details', { class: 'card fold' }, h('summary', null, h('strong', null, 'Cover this topic'), h('small', { class: 'muted' }, ` · ${topic.cover.length} points`)), list(topic.cover)),
       videoGroup(app, 'Lectures', videos.filter(v => v.kind !== 's')),
       videoGroup(app, 'Surgical technique', videos.filter(v => v.kind === 's'), 'Operative videos show one surgeon\'s method. Confirm steps with your unit and the standard references.'),
-      videos.length === 0 && h('p', { class: 'muted' }, note ? 'No free video for this topic yet. Study from the notes and checklist, then use the reading links below.' : 'No free video for this topic yet. Use the checklist and the reading links below.'),
-      note ? notesSection(note) : h('p', { class: 'muted' }, 'Written notes for this topic are not added yet. Use the checklist and videos, and read your textbook.'),
+      videos.length === 0 && !note && topic.specialty !== 'ortho' && h('p', { class: 'muted' }, 'Indexed. Videos, notes and questions are not added yet. Use the checklist and the reading links below.'),
+      videos.length === 0 && (note || topic.specialty === 'ortho') && h('p', { class: 'muted' }, note ? 'No free video for this topic yet. Study from the notes and checklist, then use the reading links below.' : 'No free video for this topic yet. Use the checklist and the reading links below.'),
+      note && topic.specialty !== 'ortho' && h('p', { class: 'muted small' }, 'These notes and questions are new and not yet reviewed by a specialist. Check them against your textbook and current guidelines.'),
+      note ? notesSection(note) : topic.specialty === 'ortho' && h('p', { class: 'muted' }, 'Written notes for this topic are not added yet. Use the checklist and videos, and read your textbook.'),
       questions.length > 0 && [h('h3', null, `Practice · ${questions.length} questions`), questions.map(q => questionCard(app, q))],
       window.Views.topicQuestions(app, topic),
       h('details', { class: 'card fold' }, h('summary', null, h('strong', null, 'Read more'), h('small', { class: 'muted' }, ' · opens searches on the source sites')),
-        h('ul', { class: 'notes' }, C.searchLinks({ searchTerm: topic.q }).map(link =>
+        h('ul', { class: 'notes' }, readLinks(topic).map(link =>
           h('li', null, h('a', { href: link.url, target: '_blank', rel: 'noopener noreferrer' }, link.label))))),
       h('button', { class: 'wide primary', onclick: () => app.discussTopic(topic) }, 'Discuss with colleagues'),
       h('button', { class: 'mini', onclick: () => app.report('topic', topic.id) }, 'Report a problem with this topic')
@@ -205,17 +238,20 @@
     const head = [h('button', { class: 'back', onclick: () => app.openTopic(null) }, 'Learn'), h('h2', null, 'Practice'), modeChips(app)]
     if (app.practiceMode === 'mock') return [head, mockPage(app)]
     const srs = app.state.quiz.srs || {}
+    const pool = questionsHere(app)
+    const here = id => pool.find(q => q.id === id)
+    if (!pool.length) return [head, h('p', { class: 'card' }, 'No practice questions for this speciality yet.')]
     if (app.practiceMode === 'mistakes') {
-      const missed = Object.entries(srs).filter(([, e]) => e.box <= 1).map(([id]) => byId(id)).filter(Boolean)
+      const missed = Object.entries(srs).filter(([, e]) => e.box <= 1).map(([id]) => here(id)).filter(Boolean)
       return [head, h('p', { class: 'muted' }, 'Questions you got wrong last time. They return for review on schedule.'),
         missed.length ? missed.map(q => questionCard(app, q)) : h('p', { class: 'card' }, 'No missed questions right now.')]
     }
     if (app.practiceMode === 'saved') {
-      const saved = Object.keys(app.state.saved || {}).map(byId).filter(Boolean)
+      const saved = Object.keys(app.state.saved || {}).map(here).filter(Boolean)
       return [head, saved.length ? saved.map(q => questionCard(app, q)) : h('p', { class: 'card' }, 'Tap Save on any question to keep it here.')]
     }
-    const due = L.dueIds(app.state.quiz, today()).map(byId).filter(Boolean)
-    const fresh = C.questions.filter(q => !(q.id in app.state.quiz.answered))
+    const due = L.dueIds(app.state.quiz, today()).map(here).filter(Boolean)
+    const fresh = pool.filter(q => !(q.id in app.state.quiz.answered))
     const todo = [...due, ...fresh].slice(0, PRACTICE_SIZE)
     return [head,
       due.length > 0 && h('p', { class: 'muted' }, `${due.length} due for review, then new questions.`),
@@ -249,9 +285,9 @@
     const video = V.videos.find(v => v.id === app.videoId)
     if (video) return player(app, video)
     if (app.learnTopic === PRACTICE) return practicePage(app)
-    const topic = S.topics.find(t => t.id === app.learnTopic)
+    const topic = Sp.topicsOf(app.specialty).find(t => t.id === app.learnTopic)
     if (topic) return topicPage(app, topic)
-    const subject = S.subjects.find(s => s.id === app.learnSubject)
+    const subject = Sp.subjectsOf(app.specialty).find(s => s.id === app.learnSubject)
     return subject ? subjectPage(app, subject) : overview(app)
   }
 

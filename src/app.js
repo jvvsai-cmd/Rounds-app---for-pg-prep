@@ -6,12 +6,13 @@
   const POLL_MS = 3000
   const MOCK_SIZE = 20
   const MOCK_SECONDS_EACH = 60
-  const TABS = [['home', 'Home'], ['learn', 'Learn'], ['library', 'Library'], ['community', 'Community']]
+  const TABS = [['home', 'Home'], ['learn', 'Learn'], ['ask', 'Ask'], ['library', 'Library'], ['community', 'Community']]
   // Discussions and Messages share one bottom tab. Inside it they are two sections.
   const COMMUNITY = ['discuss', 'chats']
   const ICONS = {
     home: ['M3 11l9-8 9 8', 'M5 10v10h5v-6h4v6h5V10'],
     learn: ['M4 19.5A2.5 2.5 0 0 1 6.5 17H20', 'M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'],
+    ask: ['M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z', 'M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z'],
     library: ['M21 8v13H3V8', 'M1 3h22v5H1z', 'M10 12h4'],
     community: ['M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z']
   }
@@ -25,9 +26,9 @@
     }
     return svg
   }
-  const ROOM_FOR = { 'basic-science': 'basic-science', 'trauma-principles': 'trauma', 'upper-limb-trauma': 'hand', 'lower-limb-trauma': 'trauma', paediatric: 'paediatrics', arthroplasty: 'arthroplasty', spine: 'spine', 'hand-nerve': 'hand', tumour: 'tumour', 'clinical-exam': 'exam-prep', practical: 'exam-prep', 'foot-ankle': 'trauma', rehab: 'general', 'surgical-approaches': 'general', 'research-ethics': 'exam-prep', infection: 'general', residency: 'exam-prep' }
+  const ROOM_FOR = { 'basic-science': 'basic-science', 'trauma-principles': 'trauma', 'upper-limb-trauma': 'hand', 'lower-limb-trauma': 'trauma', paediatric: 'paediatrics', arthroplasty: 'arthroplasty', 'adult-joints': 'arthroplasty', spine: 'spine', 'hand-nerve': 'hand', tumour: 'tumour', 'clinical-exam': 'exam-prep', practical: 'exam-prep', 'foot-ankle': 'trauma', rehab: 'general', 'surgical-approaches': 'general', 'research-ethics': 'exam-prep', infection: 'general', residency: 'exam-prep' }
   const STAGE_LEVEL = { 'MBBS student': 'MBBS', Intern: 'Intern', 'PG resident': 'PG', 'Fellow or consultant': 'Consultant', AYUSH: 'AYUSH' }
-  const newProgress = () => ({ quiz: { xp: 0, streak: 0, lastDay: null, answered: {}, day: null, todayCount: 0 }, recentTopic: null, watched: {}, recentVideo: null, year: null, examDate: '', resume: {}, autoNext: true, saved: {} })
+  const newProgress = () => ({ quiz: { xp: 0, streak: 0, lastDay: null, answered: {}, day: null, todayCount: 0 }, recentTopic: null, watched: {}, recentVideo: null, specialty: 'ortho', year: null, examDate: '', resume: {}, autoNext: true, saved: {} })
 
   let toastTimer
   let mockTimer
@@ -36,7 +37,9 @@
   const marking = new Set()
 
   const app = {
-    me: null, state: null, tab: 'home', learnTopic: null, learnSubject: null, learnYear: 'all', learnQuery: '', learnPane: 'syllabus', pyq: [], bankFilter: { univ: 'all', paper: 'all', subject: 'all' }, practiceMode: 'daily', mock: null, videoId: null,
+    get specialty() { return window.Specialties.get(app.state && app.state.specialty).id },
+    me: null, state: null, tab: 'home', learnTopic: null, learnSubject: null, learnYear: 'all', learnQuery: '', learnPane: 'syllabus', learnPaper: 'all', pyq: [], bankFilter: { univ: 'all', paper: 'all', subject: 'all' }, practiceMode: 'daily', mock: null, videoId: null,
+    guideOn: false, askTurns: [], askBusy: false, askDraft: '',
     chatId: null, chatView: 'inbox', inboxTab: 'dm', chats: [], channels: [], reads: {},
     resources: [], votes: {}, mine: { voted: [], saved: [] }, cases: [], caseFilter: 'all', focusCase: null,
     libFilter: { kind: 'all', q: '', level: 'all', area: 'all' },
@@ -78,10 +81,31 @@
       document.getElementById('profile-btn').textContent = user.name
     },
 
+    // ---- speciality ----
+    // Makes a speciality current without moving. Filters that only made sense in the old one are cleared.
+    useSpecialty(id) {
+      if (!id || id === app.specialty) return
+      clearInterval(mockTimer)
+      Object.assign(app, { learnTopic: null, learnSubject: null, videoId: null, learnQuery: '', learnPaper: 'all', mock: null, askDraft: '', bankFilter: { univ: 'all', paper: 'all', subject: 'all' } })
+      app.state = { ...app.state, specialty: id }
+      app.libFilter = { ...app.libFilter, area: window.Specialties.get(id).name, kind: 'all', q: '' }
+      saveLocal()
+      renderSpecialty()
+    },
+    setSpecialty(id) {
+      app.useSpecialty(id)
+      app.go(app.tab)
+    },
+    setLearnPaper(id) {
+      app.learnPaper = id
+      render()
+    },
+
     // ---- learning ----
     openTopic(id) {
       refreshPyq()
       const topic = window.Syllabus.topics.find(t => t.id === id)
+      if (topic) app.useSpecialty(topic.specialty)
       app.videoId = null
       app.learnTopic = id
       if (topic) {
@@ -92,6 +116,8 @@
       app.go('learn')
     },
     openSubject(id) {
+      const found = window.Syllabus.subjects.find(s => s.id === id)
+      if (found) app.useSpecialty(found.specialty)
       app.learnPane = 'syllabus'
       app.learnSubject = id
       app.learnTopic = null
@@ -120,7 +146,7 @@
       const B = window.BankLabels
       const text = h('textarea', { id: 'pyq-text', rows: 3, maxlength: 300, placeholder: 'One question, in your own words. No patient details.' }, prefill.text || '')
       const pick = (id, label, options, chosen) => h('label', null, label, h('select', { id }, options.map(([value, name]) => h('option', { value, selected: value === chosen }, name))))
-      const topicOptions = window.Syllabus.topics.map(t => [t.id, t.title])
+      const topicOptions = window.Specialties.topicsOf(app.specialty).map(t => [t.id, t.title])
       const topic = pick('pyq-topic', 'Topic', topicOptions, prefill.topic || topicOptions[0][0])
       const univ = pick('pyq-univ', 'University', Object.entries(B.UNIV_LABEL), 'knruhs')
       const paper = pick('pyq-paper', 'Paper', Object.entries(B.PAPER_LABEL), 'p1')
@@ -141,6 +167,7 @@
     },
     openVideo(id) {
       const video = id && window.Videos.videos.find(v => v.id === id)
+      if (video) app.useSpecialty(window.Specialties.specialtyOf(video.topic))
       app.videoId = video ? id : null
       if (video) {
         const topic = window.Syllabus.topics.find(t => t.id === video.topic)
@@ -172,8 +199,10 @@
     },
     // A timed set with answers hidden until the end, like an exam. Wrong answers then join the spaced review.
     startMock() {
+      const pool = window.Content.questions.filter(q => window.Specialties.specialtyOf(q.topic) === app.specialty)
+      if (!pool.length) return app.notify('No practice questions for this speciality yet.')
       const answered = app.state.quiz.answered
-      const shuffled = [...window.Content.questions].sort(() => Math.random() - 0.5)
+      const shuffled = [...pool].sort(() => Math.random() - 0.5)
       const picked = [...shuffled.filter(q => !(q.id in answered)), ...shuffled.filter(q => q.id in answered)].slice(0, MOCK_SIZE)
       app.mock = { ids: picked.map(q => q.id), picks: {}, done: false, endAt: Date.now() + picked.length * MOCK_SECONDS_EACH * 1000 }
       clearInterval(mockTimer)
@@ -304,6 +333,32 @@
       const ok = await act(() => app.api('POST', `/api/chats/${encodeURIComponent(chatId)}/messages`, { text, link }))
       if (ok) await refreshChats()
       return ok
+    },
+
+    // ---- the AI guide ----
+    clearAsk() {
+      app.askTurns = []
+      app.askDraft = ''
+      render()
+    },
+    async askGuide(text) {
+      const question = text.trim()
+      if (!question || app.askBusy) return
+      const history = app.askTurns.map(t => ({ role: t.role, text: t.text }))
+      app.askTurns = [...app.askTurns, { role: 'user', text: question }]
+      app.askBusy = true
+      app.askDraft = ''
+      render()
+      try {
+        const reply = await app.api('POST', '/api/ask', { message: question, history })
+        app.askTurns = [...app.askTurns, { role: 'assistant', text: reply.answer, sources: reply.sources, topics: reply.topics, searched: reply.searched }]
+      } catch (error) {
+        app.askTurns = app.askTurns.slice(0, -1)
+        app.askDraft = question
+        app.notify(error.message)
+      }
+      app.askBusy = false
+      render()
     },
 
     // ---- sharing ----
@@ -448,6 +503,12 @@
   }
 
   // ---- drawing ----
+  function renderSpecialty() {
+    const select = document.getElementById('specialty')
+    select.replaceChildren(...window.Specialties.list.map(s => h('option', { value: s.id }, s.name)))
+    select.value = app.specialty
+  }
+
   const totalUnread = () => app.chats.reduce((sum, c) => sum + app.unread(c), 0)
 
   function renderNav() {
@@ -511,7 +572,7 @@
     app.me = null
     clearInterval(pollTimer)
     pollTimer = null
-    for (const id of ['nav', 'profile-btn']) document.getElementById(id).hidden = true
+    for (const id of ['nav', 'profile-btn', 'specialty']) document.getElementById(id).hidden = true
     document.getElementById('view').replaceChildren(window.Auth.signInView(app.clientId, async credential => {
       try {
         const { user } = await app.api('POST', '/api/login', { credential })
@@ -535,7 +596,9 @@
     app.learnYear = app.state.year || 'all'
     app.libFilter = { ...app.libFilter, level: STAGE_LEVEL[user.stage] || 'all' }
     lastChatsJson = ''
-    for (const id of ['nav', 'profile-btn']) document.getElementById(id).hidden = false
+    if (app.specialty !== 'ortho') app.libFilter = { ...app.libFilter, area: window.Specialties.get(app.specialty).name }
+    renderSpecialty()
+    for (const id of ['nav', 'profile-btn', 'specialty']) document.getElementById(id).hidden = false
     await Promise.all([refreshChats(), refreshLibrary()])
     app.tab = 'home'
     render()
@@ -545,6 +608,7 @@
   }
 
   async function boot() {
+    document.getElementById('specialty').addEventListener('change', e => app.setSpecialty(e.target.value))
     document.getElementById('profile-btn').addEventListener('click', () => { app.tab = 'profile'; render() })
     window.addEventListener('hashchange', () => { if (app.me) handleHash() })
     sheetEl().addEventListener('click', e => { if (e.target === sheetEl()) closeSheet() })
@@ -553,6 +617,7 @@
       const config = await app.api('GET', '/api/config')
       app.clientId = config.clientId
       app.discordInvite = config.discordInvite || ''
+      app.guideOn = Boolean(config.guide)
       const { user } = await app.api('GET', '/api/me')
       await start(user)
     } catch {

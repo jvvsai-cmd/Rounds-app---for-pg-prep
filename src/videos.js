@@ -5316,6 +5316,112 @@
   "c"
  ]
 ]
+  // Added for the Paper III question topics.
+  Object.assign(channels, {
+    "James C. Wittig, MD": "https://www.youtube.com/@drjameswittig",
+    "Dr.G Bhanu Prakash Animated Medical Videos": "https://www.youtube.com/@doctorbhanuprakash",
+    "Jerad Gardner, MD": "https://www.youtube.com/@JMGardnerMD",
+    "URMC MSK": "https://www.youtube.com/@urmcmsk1971",
+    "RadioGyan - Radiology Made Easy!": "https://www.youtube.com/@RadioGyan",
+    "Pixorize": "https://www.youtube.com/@Pixorize",
+    "Dr Jagandeep S. Virk - Bone Cancer Specialist": "https://www.youtube.com/@drjagandeeps.virk-bonecanc502",
+    "The OrthOncology Clinic | Dr Srimanth B S": "https://www.youtube.com/@TheOrthOncologyClinic",
+    "Orthopaedic Clinics": "https://www.youtube.com/@orthopaedicclinics9766",
+    "ASRAM Hospital": "https://www.youtube.com/@Asramhospital",
+    "Dr. Tushar Mehta": "https://www.youtube.com/@DrTusharMehta",
+    "sqadia.com": "https://www.youtube.com/@Sqadiacom",
+    "Osteogenesis Imperfecta Foundation": "https://www.youtube.com/@OIFoundation",
+    "Lewis Hassell": "https://www.youtube.com/@LewisHassell-OPEN",
+    "Advance Hospitals": "https://www.youtube.com/@AdvanceHospitals",
+    "Dr Sameer Desai": "https://www.youtube.com/@DrSameerDesai",
+    "Prof. Dr. Anisuddin Bhatti": "https://www.youtube.com/@ProfDrAnisuddinBhatti",
+    "The AMSSM": "https://www.youtube.com/@TheAMSSM",
+    "Med Vids Made Simple": "https://www.youtube.com/@MedVidsMadeSimple",
+    "Dr. David Geier": "https://www.youtube.com/@DrDavidGeier",
+    "GK Hand Surgery": "https://www.youtube.com/@GKHandSurgery",
+    "Conceptual Minds": "https://www.youtube.com/@ConceptualMinds009",
+    "RxDx : Orthopedic Residency": "https://www.youtube.com/@RxDxOrthopedicResidency",
+    "Ortho Implants For Life": "https://www.youtube.com/@OrthoImplantsForLife",
+    "Prosthohub": "https://www.youtube.com/@Prosthohub",
+    "The Achiever's Edge By Dr Sandeep Sharma": "https://www.youtube.com/@drsandeepsharma1088",
+    "British Orthopaedic Foot & Ankle Society": "https://www.youtube.com/@bofas_uk",
+    "NewYorkOrtho": "https://www.youtube.com/@NewYorkOrtho"
+  })
+  rows.push(
+    ["TRz2xskzbKk","osteosarcoma-ewing","James C. Wittig","Ewing sarcoma and other small round blue cell tumours",80,"James C. Wittig, MD","c"],
+    ["qcPG7PSmPFg","osteosarcoma-ewing","James C. Wittig","Osteosarcoma and other malignant bone forming tumours",59,"James C. Wittig, MD","c"],
+    ["gqGrgeyxB8s","osteosarcoma-ewing","Dr.G Bhanu Prakash Animated Medical Videos","Osteosarcoma",14,"Dr.G Bhanu Prakash Animated Medical Videos","c"],
+    ["Z1ARGppMB7g","cartilage-tumours","James C. Wittig","Chondrosarcoma",71,"James C. Wittig, MD","c"],
+    ["KJSwR1cDkBU","cartilage-tumours","Andrew Rosenberg","Chondrosarcoma versus enchondroma: pathology",28,"Jerad Gardner, MD","c"],
+    ["DqIV2LzPJVc","cartilage-tumours","Vivek Verma","Enchondroma",7,"Conceptual Orthopedics","c"],
+    ["LsxSUujmDrI","tumour-radiology","URMC MSK","Imaging of bone tumours",60,"URMC MSK","c"],
+    ["otDM3-fHnzc","tumour-radiology","Venkatesh Manchikanti","Imaging of bone tumours: key concepts",47,"RadioGyan - Radiology Made Easy!","c"],
+    ["nS6TLBakCaU","tumour-staging-biopsy","Vivek Verma","Biopsy: principles and techniques",13,"Conceptual Orthopedics","c"],
+    ["Ofhp1CplgOg","tumour-staging-biopsy","OrthopaedicsPG","Bone tumour staging: Enneking and AJCC",9,"OrthopaedicsPG","c"],
+    ["YxfXwlsuj34","tumour-staging-biopsy","OrthopaedicsPG","Principles of biopsy in bone tumours",8,"OrthopaedicsPG","c"],
+    ["F4OdXzSVLFo","tumour-staging-biopsy","Orthopaedic Academy","Principles of orthopaedic oncology and bone tumours",66,"Orthopaedic Academy","c"],
+    ["gGn3XhZBSQA","benign-bone-tumours","Nabil Ebraheim","Osteoid osteoma",6,"Nabil Ebraheim","c"],
+    ["i0P39a0x3WQ","benign-bone-tumours","Pixorize","Osteoid osteoma versus osteoblastoma",9,"Pixorize","c"],
+    ["FjaO83mbiB0","limb-salvage","Jagandeep S. Virk","Limb salvage surgery: principles and challenges",23,"Dr Jagandeep S. Virk - Bone Cancer Specialist","c"],
+    ["rhHxZfttnss","limb-salvage","Amit Gupta","Limb salvage after malignant tumour resection",4,"Ortho TV : Orthopaedic Video Channel","c"],
+    ["ON2--k_9hVI","giant-cell-tumour","Raja Bhaskara Rajasekaran","Giant cell tumour of bone: clinical considerations",19,"Ortho TV : Orthopaedic Video Channel","c"],
+    ["XD75Ibjd4SA","giant-cell-tumour","The OrthOncology Clinic | Dr Srimanth B S","Giant cell tumour: diagnosis and treatment",20,"The OrthOncology Clinic | Dr Srimanth B S","c"],
+    ["ukCYGB3K728","tb-hip-knee","Rajesh Malhotra","Evaluation and management of the tubercular hip",21,"Ortho TV : Orthopaedic Video Channel","c"],
+    ["-YJEpof1mmE","tb-hip-knee","Gopakumar TS","Tuberculosis of the hip joint",20,"Orthopaedic Clinics","c"],
+    ["j3jVtc-HoBc","tb-hip-knee","Vijay Shankar","Tuberculosis of the knee",32,"ASRAM Hospital","c"],
+    ["0rA0fMlOwZ0","tb-hip-knee","Tushar Mehta","Triple deformity of the knee",7,"Dr. Tushar Mehta","c"],
+    ["SN63yWUsMFA","synovial-disorders","Nabil Ebraheim","Pigmented villonodular synovitis",6,"Nabil Ebraheim","c"],
+    ["gaAj73QEYi0","synovial-disorders","Orthopaedics & Trauma in Youtube","Pigmented villonodular synovitis",9,"Orthopaedics & Trauma in Youtube","c"],
+    ["bHe_tYxtm54","synovial-disorders","sqadia.com","Synovial chondromatosis",14,"sqadia.com","c"],
+    ["MRCT8ervOvQ","synovial-disorders","Zero To Finals","Popliteal (Baker) cyst",6,"Zero To Finals","c"],
+    ["nwLrluPhPsY","rare-bone-disorders","Osteogenesis Imperfecta Foundation","Melorheostosis: the genes behind the dripping candle wax",18,"Osteogenesis Imperfecta Foundation","c"],
+    ["-Cerxlxau38","rare-bone-disorders","Lewis Hassell","Ochronosis and alkaptonuria",8,"Lewis Hassell","c"],
+    ["ll4kXxH3Tbs","rare-bone-disorders","Advance Hospitals","Gorham-Stout disease (vanishing bone)",4,"Advance Hospitals","c"],
+    ["Z6sFj7tOjr8","contractures","Sameer Desai","Quadriceps contracture: modified Thompson approach",5,"Dr Sameer Desai","s"],
+    ["2u50Uyi-T0s","contractures","Andy Williams","The stiff knee",15,"Ortho TV : Orthopaedic Video Channel","c"],
+    ["ZJ6toDzDXV4","contractures","Anisuddin Bhatti","Post-polio deformity: principles of reconstruction",68,"Prof. Dr. Anisuddin Bhatti","c"],
+    ["CbjUqu5eshk","frozen-shoulder","Praveen Sa","Adhesive capsulitis: unlocking the stiff shoulder",39,"Ortho TV : Orthopaedic Video Channel","c"],
+    ["hfa87sqhWQA","frozen-shoulder","The AMSSM","Adhesive capsulitis lecture",51,"The AMSSM","c"],
+    ["V-NDGbaOtUo","frozen-shoulder","JJ Medicine","Frozen shoulder: stages and treatment",9,"JJ Medicine","c"],
+    ["JfqJC8jI7gE","cartilage-ocd","Med Vids Made Simple","Osteochondritis dissecans of the knee",9,"Med Vids Made Simple","c"],
+    ["uo_TTWvE_bc","cartilage-ocd","David Geier","Cartilage injury and osteochondral transfer",5,"Dr. David Geier","c"],
+    ["4IU7QCsKNxI","congenital-hand","GK Hand Surgery","Radial club hand: clinical features and classification",24,"GK Hand Surgery","c"],
+    ["Fk1pwhmZXfI","congenital-hand","GK Hand Surgery","Congenital syndactyly: the basics",25,"GK Hand Surgery","c"],
+    ["2toAbtsNZTQ","congenital-hand","Orthopaedic Principles","Congenital deformities of the upper limb",47,"Orthopaedic Principles","c"],
+    ["6NEntVkygLk","connective-tissue","Orthopaedic Principles","Osteogenesis imperfecta",41,"Orthopaedic Principles","c"],
+    ["mGsbdz_NbNY","connective-tissue","Conceptual Minds","Osteogenesis imperfecta: features and management",7,"Conceptual Minds","c"],
+    ["KzynlHFUsp4","uncommon-infections","sqadia.com","Brucellosis",48,"sqadia.com","c"],
+    ["4XPwOZVlALc","leprosy","GK Hand Surgery","The hand in leprosy: nerves and treatment options",22,"GK Hand Surgery","c"],
+    ["w9Pk1plnhA8","leprosy","RxDx : Orthopedic Residency","Peripheral neuropathy and deformities in leprosy",22,"RxDx : Orthopedic Residency","c"],
+    ["i2n5ITVvEpI","volkmann","GK Hand Surgery","Volkmann ischaemic contracture",10,"GK Hand Surgery","c"],
+    ["i9PsRZciUwg","volkmann","John Mukhopadhaya","Volkmann ischaemic contracture: postgraduate class",58,"Ortho TV : Orthopaedic Video Channel","c"],
+    ["A9qFA9FFI58","implants-devices","Ortho Implants For Life","Why plates, screws and nails fail",5,"Ortho Implants For Life","c"],
+    ["JSBF2UyaxBc","implants-devices","Prosthohub","Implant failure and management, part 1",17,"Prosthohub","c"],
+    ["X-eI5R-ntoU","metabolic-bone","Dr.G Bhanu Prakash Animated Medical Videos","Osteomalacia",16,"Dr.G Bhanu Prakash Animated Medical Videos","c"],
+    ["ZkJTVrejVJQ","metabolic-bone","Sandeep Sharma","Rickets: a quick review",20,"The Achiever's Edge By Dr Sandeep Sharma","c"],
+    ["AN04qRsybYY","nf-cpt","Orthopaedic Principles","Congenital pseudarthrosis of the tibia",37,"Orthopaedic Principles","c"],
+    ["EQclTJVejEA","nf-cpt","Faheem Kotekar","Congenital pseudarthrosis of the tibia: short review",6,"Conceptual Orthopedics","c"],
+    ["k3TfvW85jM8","flatfoot-coalition","Vincent Mosca","Management of congenital vertical talus",59,"Ortho TV : Orthopaedic Video Channel","c"],
+    ["1ZyGIF6dlCc","skeletal-dysplasia","Ortho TV : Orthopaedic Video Channel","Approach to skeletal dysplasia",51,"Ortho TV : Orthopaedic Video Channel","c"],
+    ["iHq03MZQvls","rheumatoid-hand-thumb","Ravinder Dimri","The rheumatoid hand",9,"Conceptual Orthopedics","c"],
+    ["N7p38uub8W8","rheumatoid-hand-thumb","GK Hand Surgery","Swan neck deformity: causes and treatment",21,"GK Hand Surgery","c"],
+    ["KJ500qgZpJM","orthoses-prosthetics","Amit Sharma","Splints and traction",44,"Ortho TV : Orthopaedic Video Channel","c"],
+    ["Hl5DpQfUPaw","orthoses-prosthetics","British Orthopaedic Foot & Ankle Society","Principles of orthoses, prostheses and shoe wear",49,"British Orthopaedic Foot & Ankle Society","c"],
+    ["7ReW3mMPl8U","hallux-valgus","Anuj Chawla","Hallux valgus",14,"Conceptual Orthopedics","c"],
+    ["1zK7uBZAZdI","hallux-valgus","NewYorkOrtho","Hallux valgus: board review",21,"NewYorkOrtho","c"]
+  )
+  // Added for the Paper III question topics: neurogenic bladder.
+  Object.assign(channels, {
+    "The Miami Project and The Buoniconti Fund": "https://www.youtube.com/@themiamiprojectandthebuoni3944"
+  })
+  rows.push(
+    ["JUk2m0Qa21g","paraplegia-care","Osmosis from Elsevier","Neurogenic bladder",8,"Osmosis from Elsevier","c"],
+    ["QNvQJgI_Qf4","paraplegia-care","The Miami Project and The Buoniconti Fund","Neurogenic bladder after spinal cord injury",58,"The Miami Project and The Buoniconti Fund","c"]
+  )
+  // General Medicine and Psychiatry videos are kept in videos-spec.js.
+  const spec = typeof module !== 'undefined' ? require('./videos-spec.js') : window.VideosSpec
+  Object.assign(channels, spec.channels)
+  rows.push(...spec.rows)
   const videos = rows.map(([id, topic, by, title, mins, ch, kind]) => ({ id, topic, by, title, mins, ch, kind }))
   const api = { channels, videos }
   if (typeof module !== 'undefined') module.exports = api

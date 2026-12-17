@@ -5,6 +5,12 @@
   const SENIOR = ['PG', 'Consultant']
   const ORTHO = 'Orthopaedics'
   const GENERAL = 'All specialities'
+  const MEDICINE = 'General Medicine'
+  const PSYCHIATRY = 'Psychiatry'
+  const SURGERY = 'General Surgery'
+  const ENT = 'ENT'
+  const OPHTHALMOLOGY = 'Ophthalmology'
+  const NMC_CURRICULA = 'https://nmc.org.in/page/information-desk-for-colleges-pg-curriculum'
 
   const kindLabels = {
     video: 'Videos', book: 'Books', reference: 'References', journal: 'Journals', exam: 'Exams',
@@ -43,7 +49,41 @@
     r('aoa', 'abroad', 'Australian Orthopaedic Association', 'https://www.aoa.org.au/', 'Orthopaedic training and specialist pathways in Australia.', SENIOR),
     r('boa', 'guidance', 'British Orthopaedic Association', 'https://www.boa.ac.uk/', 'UK trauma and orthopaedics guidance, education and training information.', SENIOR),
     r('aaos', 'guidance', 'AAOS', 'https://www.aaos.org/', 'US orthopaedic society: guidelines, education and its annual meeting.', SENIOR),
-    r('ao-foundation', 'guidance', 'AO Foundation', 'https://www.aofoundation.org/', 'Courses and education in fracture care from the AO Foundation.', SENIOR)
+    r('ao-foundation', 'guidance', 'AO Foundation', 'https://www.aofoundation.org/', 'Courses and education in fracture care from the AO Foundation.', SENIOR),
+    r('med-nmc', 'exam', 'NMC curriculum: MD General Medicine', NMC_CURRICULA, 'Official competencies, syllabus and theory papers. Open the General Medicine file on this page.', SENIOR, MEDICINE),
+    r('med-msd', 'reference', 'MSD Manual, professional version', 'https://www.msdmanuals.com/professional', 'Free clinical reference written for health professionals.', ALL, MEDICINE),
+    r('med-who', 'guidance', 'WHO guidelines', 'https://www.who.int/publications/who-guidelines', 'World Health Organization guidelines, free to read.', SENIOR, MEDICINE),
+    r('med-icmr', 'guidance', 'ICMR', 'https://www.icmr.gov.in/', 'Indian Council of Medical Research: national guidance and research.', SENIOR, MEDICINE),
+    r('med-ncdc', 'guidance', 'National Centre for Disease Control', 'https://ncdc.mohfw.gov.in/', 'Indian programmes and guidance on communicable disease and outbreaks.', SENIOR, MEDICINE),
+    r('med-japi', 'journal', 'Journal of the Association of Physicians of India', 'https://japi.org/', 'Indian internal medicine journal.', SENIOR, MEDICINE),
+    r('med-book-api', 'book', 'API Textbook of Medicine', '', 'On the NMC recommended reading list.', SENIOR, MEDICINE),
+    r('med-book-harrison', 'book', "Harrison's Principles of Internal Medicine", '', 'On the NMC recommended reading list.', SENIOR, MEDICINE),
+    r('med-book-davidson', 'book', "Davidson's Principles and Practice of Medicine", '', 'On the NMC recommended reading list.', ['MBBS', 'PG'], MEDICINE),
+    r('psy-nmc', 'exam', 'NMC curriculum: MD Psychiatry', NMC_CURRICULA, 'Official competencies, syllabus and theory papers. Open the Psychiatry file on this page.', SENIOR, PSYCHIATRY),
+    r('psy-icd11', 'reference', 'ICD-11 browser (WHO)', 'https://icd.who.int/browse/2024-01/mms/en', 'Current international classification, including mental and behavioural disorders.', SENIOR, PSYCHIATRY),
+    r('psy-who', 'guidance', 'WHO mental health and substance use', 'https://www.who.int/teams/mental-health-and-substance-use', 'World Health Organization programmes and publications.', SENIOR, PSYCHIATRY),
+    r('psy-msd', 'reference', 'MSD Manual, professional version', 'https://www.msdmanuals.com/professional', 'Free clinical reference, including psychiatry and substance use.', ALL, PSYCHIATRY),
+    r('psy-book-kaplan', 'book', "Kaplan and Sadock's Synopsis of Psychiatry", '', 'On the NMC recommended reading list.', SENIOR, PSYCHIATRY),
+    r('psy-book-stahl', 'book', "Stahl's Essential Psychopharmacology", '', 'On the NMC recommended reading list.', SENIOR, PSYCHIATRY),
+    r('psy-book-fish', 'book', "Fish's Clinical Psychopathology", '', 'On the NMC recommended reading list.', SENIOR, PSYCHIATRY),
+    r('sur-nmc', 'exam', "NMC curriculum: MS General Surgery", NMC_CURRICULA, "Official competencies, syllabus and theory papers. Open the MS in General Surgery file on this page.", SENIOR, SURGERY),
+    r('sur-tms', 'reference', "Teach Me Surgery", 'https://teachmesurgery.com/', "Free short topic reviews with diagrams.", SENIOR, SURGERY),
+    r('sur-acs', 'reference', "American College of Surgeons", 'https://www.facs.org/', "Trauma and surgical education resources.", SENIOR, SURGERY),
+    r('sur-book-bailey', 'book', "Bailey and Love's Short Practice of Surgery", '', "On the NMC recommended reading list.", SENIOR, SURGERY),
+    r('sur-book-schwartz', 'book', "Schwartz's Principles of Surgery", '', "On the NMC recommended reading list.", SENIOR, SURGERY),
+    r('sur-book-das', 'book', "A Manual on Clinical Surgery, S. Das", '', "On the NMC recommended reading list.", SENIOR, SURGERY),
+    r('ent-nmc', 'exam', "NMC curriculum: MS ENT", NMC_CURRICULA, "Official competencies, syllabus and theory papers. Open the MS in ENT file on this page.", SENIOR, ENT),
+    r('ent-msd', 'reference', "MSD Manual: ear, nose and throat", 'https://www.msdmanuals.com/professional/ear,-nose,-and-throat-disorders', "Free clinical reference.", SENIOR, ENT),
+    r('ent-book-scott', 'book', "Scott-Brown's Otorhinolaryngology and Head and Neck Surgery", '', "On the NMC recommended reading list.", SENIOR, ENT),
+    r('ent-book-cummings', 'book', "Cummings Otolaryngology, Head and Neck Surgery", '', "On the NMC recommended reading list.", SENIOR, ENT),
+    r('ent-book-glasscock', 'book', "Glasscock-Shambaugh's Surgery of the Ear", '', "On the NMC recommended reading list.", SENIOR, ENT),
+    r('ent-book-shah', 'book', "Color Atlas of Head and Neck Surgery, Jatin P. Shah", '', "On the NMC recommended reading list.", SENIOR, ENT),
+    r('oph-nmc', 'exam', "NMC curriculum: MS Ophthalmology", NMC_CURRICULA, "Official competencies, syllabus and theory papers. Open the MS in Ophthalmology file on this page.", SENIOR, OPHTHALMOLOGY),
+    r('oph-eyewiki', 'reference', "EyeWiki (American Academy of Ophthalmology)", 'https://eyewiki.aao.org/Main_Page', "Free eye encyclopaedia written by ophthalmologists.", SENIOR, OPHTHALMOLOGY),
+    r('oph-eyerounds', 'reference', "EyeRounds, University of Iowa", 'https://eyerounds.org/', "Free cases, atlas and tutorials.", SENIOR, OPHTHALMOLOGY),
+    r('oph-msd', 'reference', "MSD Manual: eye disorders", 'https://www.msdmanuals.com/professional/eye-disorders', "Free clinical reference.", SENIOR, OPHTHALMOLOGY),
+    r('oph-book-yanoff', 'book', "Ophthalmology, Yanoff and Duker", '', "On the NMC recommended reading list.", SENIOR, OPHTHALMOLOGY),
+    r('oph-book-shields', 'book', "Shields' Textbook of Glaucoma", '', "On the NMC recommended reading list.", SENIOR, OPHTHALMOLOGY)
   ]
 
   const pathways = [

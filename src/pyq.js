@@ -6,7 +6,7 @@ const crypto = require('node:crypto')
 const L = require('./logic.js')
 const Moderation = require('./moderation.js')
 const Guide = require('./guide.js')
-const Syllabus = require('./syllabus.js')
+const Syllabus = require('./specialties.js').syllabus
 const { InputError } = require('./community.js')
 
 const UNIVERSITIES = [...Guide.universities.map(u => u.id), 'other']

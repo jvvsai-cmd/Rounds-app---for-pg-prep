@@ -46,7 +46,8 @@
     const f = app.bankFilter
     const subjectOf = id => (topicOf(id) || {}).subject
     const entries = []
-    for (const q of app.pyq) {
+    const mine = app.pyq.filter(q => window.Specialties.specialtyOf(q.topic) === app.specialty)
+    for (const q of mine) {
       if (f.subject !== 'all' && subjectOf(q.topic) !== f.subject) continue
       for (const s of q.seen) {
         if ((f.univ === 'all' || s.univ === f.univ) && (f.paper === 'all' || s.paper === f.paper)) entries.push({ q, s })
@@ -61,16 +62,16 @@
         h('button', { class: 'primary', onclick: () => app.addQuestion({}) }, 'Add a question')),
       h('div', { class: 'filters' },
         select(app, 'univ', 'University', [['all', 'All universities'], ...G.universities.map(u => [u.id, u.short]), ['other', 'Other']]),
-        select(app, 'paper', 'Paper', [['all', 'All papers'], ...G.paperMap.map(p => [p.id, p.title.split(':')[0]])]),
-        select(app, 'subject', 'Subject', [['all', 'All subjects'], ...S.subjects.map(s => [s.id, s.title])])),
+        select(app, 'paper', 'Paper', [['all', 'All papers'], ...window.Specialties.papersOf(app.specialty).map(p => [p.id, p.title.split(':')[0]])]),
+        select(app, 'subject', 'Subject', [['all', 'All subjects'], ...window.Specialties.subjectsOf(app.specialty).map(s => [s.id, s.title])])),
       years.length
         ? years.map(year => {
           const list = shown.filter(e => e.s.year === year)
           return [h('h3', null, `${year} · ${list.length} question${list.length === 1 ? '' : 's'}`), list.map(e => entryCard(app, e))]
         })
         : h('div', { class: 'card empty' },
-          h('strong', null, app.pyq.length ? 'No questions match these filters.' : 'No questions here yet.'),
-          h('p', { class: 'muted' }, app.pyq.length ? 'Try another university, paper or subject.' : 'Questions appear here when residents add them, grouped by the year of the exam. Add one you remember, with the university and year.')),
+          h('strong', null, mine.length ? 'No questions match these filters.' : 'No questions here yet.'),
+          h('p', { class: 'muted' }, mine.length ? 'Try another university, paper or subject.' : 'Questions appear here when residents add them, grouped by the year of the exam. Add one you remember, with the university and year.')),
       entries.length > MAX_SHOWN && h('p', { class: 'muted small' }, `Showing the latest ${MAX_SHOWN} of ${entries.length}. Use the filters to narrow down.`)
     ]
   }
@@ -78,8 +79,15 @@
   // On a topic page: only what was really asked.
   function topicQuestions(app, topic) {
     const shared = app.pyq.filter(q => q.topic === topic.id)
-    if (!shared.length) return null
-    return [h('h3', null, 'Asked in exams'), shared.map(q => sharedCard(app, q))]
+    const past = window.PastPapers.papers.flatMap(p => p.questions.filter(([id]) => id === topic.id).map(([, text]) => ({ p, text })))
+    if (!shared.length && !past.length) return null
+    return [
+      h('h3', null, 'Asked in exams'),
+      past.length > 0 && h('section', { class: 'card' },
+        h('ul', { class: 'notes' }, past.map(({ p, text }) => h('li', null, text,
+          h('small', { class: 'muted' }, ` ${UNIV_LABEL[p.univ] || 'University not stated'}${p.year ? ' · ' + p.session + ' ' + p.year : ''}`))))),
+      shared.map(q => sharedCard(app, q))
+    ]
   }
 
   window.Views = { ...window.Views, bankPane, topicQuestions }

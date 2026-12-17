@@ -77,8 +77,10 @@
   const paperMap = [
     { id: 'p1', title: 'Paper I: applied basic sciences', subjects: ['basic-science', 'surgical-approaches', 'research-ethics'] },
     { id: 'p2', title: 'Paper II: trauma', subjects: ['trauma-principles', 'upper-limb-trauma', 'lower-limb-trauma'] },
-    { id: 'p3', title: 'Paper III: orthopaedic diseases', subjects: ['paediatric', 'infection', 'tumour', 'spine', 'hand-nerve', 'foot-ankle', 'clinical-exam', 'practical'] },
-    { id: 'p4', title: 'Paper IV: recent advances', subjects: ['arthroplasty', 'shoulder-elbow-sports', 'rehab', 'residency'] }
+    { id: 'p3', title: 'Paper III: orthopaedic diseases', subjects: ['paediatric', 'infection', 'tumour', 'spine', 'hand-nerve', 'foot-ankle', 'adult-joints', 'shoulder-elbow-sports', 'clinical-exam', 'practical'],
+      // topics from other subjects that past Paper III papers have asked
+      topics: ['amputations', 'articular-cartilage', 'bone-grafts', 'compartment-syndrome', 'fat-embolism-crush', 'gait', 'ilizarov-deformity', 'implants-devices', 'kienbock-wrist', 'malunion-upper-limb', 'metabolic-bone', 'minimal-access', 'nerve-injury', 'nonunion-malunion', 'orthopaedic-imaging', 'orthoses-prosthetics', 'pathological-fractures', 'perilunate', 'rehab-principles'] },
+    { id: 'p4', title: 'Paper IV: recent advances', subjects: ['arthroplasty', 'rehab', 'residency'] }
   ]
 
   // Official sites are linked where we could open them. Where we could not, only a search link is given.
