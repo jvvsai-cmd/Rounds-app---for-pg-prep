@@ -1,6 +1,7 @@
 // A small floating window with the typed past papers. It stays on every screen of the app,
 // so you can keep a paper beside the notes you are reading. It can be open, minimised to its
-// title bar, or closed down to a small "Past papers" tab. The choice is remembered.
+// title bar, or closed down to a small "Past papers" tab. The choice is remembered. Tapping
+// outside the open window minimises it.
 ;(function () {
   const { h } = window.UI
   const KEY = 'rounds.papers-dock'
@@ -60,6 +61,8 @@
     if (!root) {
       root = h('aside', { id: 'papers', 'aria-label': 'Past question papers' })
       document.body.append(root)
+      // Tapping anywhere outside the open window tucks it away to its title bar.
+      document.addEventListener('pointerdown', e => { if (mode === 'open' && !root.hidden && !root.contains(e.target)) set('min') })
       draw()
     }
     root.hidden = !(app && app.me && app.specialty === 'ortho')
