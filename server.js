@@ -21,7 +21,7 @@ const MAX_HISTORY = 200
 const ROOM_POSTS_PER_MINUTE = 10
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' }
 const PUBLIC_FILES = new Set([
-  '/index.html', '/styles.css', '/src/logic.js', '/src/notes.js', '/src/mcq.js', '/src/mcq2.js', '/src/practical.js', '/src/content.js', '/src/library.js', '/src/syllabus.js', '/src/videos-spec.js', '/src/videos.js', '/src/ui.js', '/src/player.js', '/src/guide.js', '/src/examq.js', '/src/past-papers.js', '/src/views-bank.js', '/src/views-guide.js', '/src/auth.js',
+  '/index.html', '/styles.css', '/src/logic.js', '/src/notes.js', '/src/mcq.js', '/src/mcq2.js', '/src/practical.js', '/src/content.js', '/src/library.js', '/src/syllabus.js', '/src/videos-spec.js', '/src/videos.js', '/src/ui.js', '/src/player.js', '/src/guide.js', '/src/examq.js', '/src/past-papers.js', '/src/papers-dock.js','/src/views-bank.js', '/src/views-guide.js', '/src/auth.js',
   '/src/views-home.js', '/src/views-learn.js', '/src/views-library.js', '/src/views-discuss.js', '/src/views-chat.js', '/src/views-ask.js', '/src/specialties.js', '/src/syllabus-surgery.js', '/src/syllabus-ent.js', '/src/syllabus-ophthalmology.js', '/src/syllabus-medicine.js', '/src/med-notes-1.js', '/src/med-notes-2.js', '/src/med-notes-3.js', '/src/med-notes-4.js', '/src/psy-notes-1.js', '/src/psy-notes-2.js', '/src/psy-notes-3.js', '/src/spec-content.js', '/src/syllabus-psychiatry.js', '/src/cold-notes-1.js', '/src/cold-notes-2.js', '/src/cold-notes-3.js', '/src/app.js'
 ])
 const DEFAULT_CHANNELS = [

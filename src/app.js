@@ -557,6 +557,7 @@
       if (input.setSelectionRange && input.type !== 'search') input.setSelectionRange(typing.value.length, typing.value.length)
     }
     window.Player.layout()
+    window.PapersDock.refresh()
     const messages = document.querySelector('.messages')
     if (messages) messages.scrollTop = messages.scrollHeight
     if (app.tab === 'chats' && app.chatView === 'thread') markRead()
@@ -569,6 +570,7 @@
 
   function showSignIn() {
     window.Player.close()
+    window.PapersDock.hide()
     app.me = null
     clearInterval(pollTimer)
     pollTimer = null
@@ -591,6 +593,7 @@
 
   async function start(user) {
     window.Player.init(app)
+    window.PapersDock.init(app)
     app.setMe(user)
     app.state = loadLocal()
     app.learnYear = app.state.year || 'all'

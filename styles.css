@@ -180,3 +180,15 @@ nav .badge { position: absolute; top: 4px; left: calc(50% + 6px); margin: 0; }
 .ask-compose textarea { flex: 1; min-height: 0; resize: none; }
 .ask-services { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
 .ask-services a { flex: 1; }
+
+/* past papers window: floats over every screen; open, minimised or closed to a tab */
+#papers { position: fixed; z-index: 5; right: 12px; top: 58px; width: min(340px, calc(100vw - 24px)); background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); overflow: hidden; }
+#papers[hidden] { display: none; }
+#papers.closed { width: auto; border-radius: 20px; }
+.papers-tab { border: 0; background: var(--accent); color: var(--accent-ink); font-weight: 600; padding: 7px 14px; }
+.papers-bar { display: flex; align-items: center; gap: 4px; padding: 5px 8px; background: var(--soft); }
+.papers-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 600; color: var(--accent); }
+.papers-bar button { padding: 2px 8px; font-size: 11px; }
+.papers-body { max-height: min(50vh, 380px); overflow-y: auto; padding: 8px 10px 4px; }
+.papers-body select { width: 100%; }
+.papers-body .steps { margin: 8px 0; font-size: 13.5px; }
